@@ -246,7 +246,14 @@ namespace epub2cbz
                         {
                             using var blankImage = ImageProcessing.CreateBlankImage(singleWidth, singleHeight);
                             using var memoryStream = new MemoryStream();
-                            blankImage.SaveAsPng(memoryStream);
+
+                            var encoder = new PngEncoder
+                            {
+                                ColorType = PngColorType.Grayscale,
+                                BitDepth = PngBitDepth.Bit8
+                            };
+
+                            blankImage.SaveAsPng(memoryStream, encoder);
                             cachedBlankImageData = memoryStream.ToArray();
                         }
 

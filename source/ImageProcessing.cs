@@ -309,10 +309,10 @@ namespace epub2cbz
             }
         }
 
-        public static Image<Rgba32> CreateBlankImage(int dimensionX,
+        public static Image<L8> CreateBlankImage(int dimensionX,
             int dimensionY)
         {
-            var image = new Image<Rgba32>(Configuration.Default, dimensionX, dimensionY, SixLabors.ImageSharp.Color.White.ToPixel<Rgba32>());
+            var image = new Image<L8>(Configuration.Default, dimensionX, dimensionY, new L8(255));
 
             return image;
         }
