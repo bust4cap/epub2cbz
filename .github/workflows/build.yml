@@ -17,6 +17,27 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
+      
+    - name: Read Release Name from File
+      run: |
+        $releaseName = (Get-Content -Path ver\latest -TotalCount 1).Trim()
+        echo "RELEASE_NAME=$releaseName" >> $env:GITHUB_ENV
+
+    - name: Check if Latest Release/Draft already exists
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        $releasesJson = gh release list --limit 1 --json name,tagName,isDraft
+        if ($LASTEXITCODE -ne 0) {
+          throw "Failed to query latest release from GitHub."
+        }
+
+        $latest = ($releasesJson | ConvertFrom-Json) | Select-Object -First 1
+        if ($latest -and ($latest.name -eq $env:RELEASE_NAME -or $latest.tagName -eq $env:RELEASE_NAME)) {
+          $kind = if ($latest.isDraft) { "draft" } else { "release" }
+          Write-Host "::notice::The latest $kind already matches '$($env:RELEASE_NAME)'."
+          exit 1
+        }
 
     - name: Setup .NET 9
       uses: actions/setup-dotnet@v6
@@ -55,11 +76,6 @@ jobs:
 
     - name: Zip Small Build
       run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz.zip ${{ github.workspace }}\out_small\epub2cbz
-
-    - name: Read Release Name from File
-      run: |
-        $releaseName = (Get-Content -Path ver\latest -TotalCount 1).Trim()
-        echo "RELEASE_NAME=$releaseName" >> $env:GITHUB_ENV
 
     - name: Extract Latest Changelog
       run: |
