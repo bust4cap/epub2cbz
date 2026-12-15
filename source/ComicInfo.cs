@@ -1,4 +1,5 @@
-﻿using System.IO.Compression;
+﻿using System.Globalization;
+using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Xml;
@@ -26,23 +27,14 @@ namespace epub2cbz
                 && epubFilename[cIndex - 1] == ' ')
             {
                 string chapterNumberPart = epubFilename[(cIndex + 1)..];
-                string[] parts = chapterNumberPart.Split('.');
 
-                if (parts.Length == 2)
+                if (decimal.TryParse(
+                        chapterNumberPart,
+                        NumberStyles.AllowDecimalPoint,
+                        CultureInfo.InvariantCulture,
+                        out _))
                 {
-                    if (int.TryParse(parts[0], out int mainChapter) && int.TryParse(parts[1], out int subChapter))
-                    {
-                        string formattedChapterNumber = $"{mainChapter}.{subChapter}";
-
-                        return (epubFilename[..cIndex].TrimEnd(), formattedChapterNumber, "c");
-                    }
-                }
-                else if (parts.Length == 1)
-                {
-                    if (int.TryParse(parts[0], out int mainChapter))
-                    {
-                        return (epubFilename[..cIndex].TrimEnd(), mainChapter.ToString(), "c");
-                    }
+                    return (epubFilename[..cIndex].TrimEnd(), chapterNumberPart, "c");
                 }
             }
 
