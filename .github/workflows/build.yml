@@ -64,18 +64,36 @@ jobs:
     - name: Publish Small Build
       run: >
         dotnet publish source\epub2cbz.csproj 
+        -r win-x64 
         -c Release 
         -f net9.0-windows7.0 
-        -o ${{ github.workspace }}\out_small\epub2cbz 
+        -o ${{ github.workspace }}\out_small 
         /p:SelfContained=false 
+        /p:PublishSingleFile=true 
         /p:DebugType=None 
         /p:DebugSymbols=false
 
+    - name: Stage Full Build
+      run: |
+        $outFull = Join-Path "${{ github.workspace }}" "out_full"
+        New-Item -ItemType Directory -Force -Path (Join-Path $outFull "licenses") | Out-Null
+
+        Copy-Item "${{ github.workspace }}\README.md", "${{ github.workspace }}\LICENSE.md", "${{ github.workspace }}\CHANGELOG.md" $outFull
+        Copy-Item "${{ github.workspace }}\licenses\*" (Join-Path $outFull "licenses")
+
+    - name: Stage Small Build
+      run: |
+        $outSmall = Join-Path "${{ github.workspace }}" "out_small"
+        New-Item -ItemType Directory -Force -Path (Join-Path $outSmall "licenses") | Out-Null
+
+        Copy-Item "${{ github.workspace }}\README.md", "${{ github.workspace }}\LICENSE.md", "${{ github.workspace }}\CHANGELOG.md" $outSmall
+        Copy-Item "${{ github.workspace }}\licenses\*" (Join-Path $outSmall "licenses")
+
     - name: Zip Full Build
-      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_full.zip ${{ github.workspace }}\out_full\epub2cbz.exe
+      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64_standalone.zip ${{ github.workspace }}\out_full\*
 
     - name: Zip Small Build
-      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz.zip ${{ github.workspace }}\out_small\epub2cbz
+      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64.zip ${{ github.workspace }}\out_small\*
 
     - name: Extract Latest Changelog
       run: |
@@ -115,8 +133,8 @@ jobs:
 
 
           ## Notes
-          - The smaller package (*without* "_full" in the filename) requires [.NET Desktop Runtime 9.0](https://dotnet.microsoft.com/download/dotnet/9.0) as a one-time install. The program should guide you to the correct website, if it isn't installed yet.
-          - The larger package (*with* "_full" in the filename) does not require any additional installs
+          - `*_win-x64.zip` requires [.NET Desktop Runtime 9.0](https://dotnet.microsoft.com/download/dotnet/9.0) as a one-time install. The program should guide you to the correct website, if it isn't installed yet.
+          - `*_win-x64_standalone.zip` does not require any additional installs
         files: |
-          ${{ github.workspace }}\epub2cbz_full.zip
-          ${{ github.workspace }}\epub2cbz.zip
+          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64_standalone.zip
+          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64.zip
