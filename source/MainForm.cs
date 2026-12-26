@@ -273,6 +273,20 @@ public partial class MainForm : Form
         }
     }
 
+    private void CenterElements()
+    {
+        textBoxPath.Top = buttonPathClear.Top + (buttonPathClear.Height - textBoxPath.Height) / 2;
+        checkBoxComicInfo.Left = buttonOpenSettings.Left - checkBoxComicInfo.Width - 5;
+        checkBoxComicInfo.Top = buttonOpenSettings.Top + (buttonOpenSettings.Height - checkBoxComicInfo.Height) / 2;
+        checkBoxImages.Left = checkBoxComicInfo.Left - checkBoxImages.Width - 5;
+        checkBoxImages.Top = checkBoxComicInfo.Top;
+        comboBoxLanguage.Top = buttonOpenSettings.Top + (buttonOpenSettings.Height - comboBoxLanguage.Height) / 2;
+
+#if DEBUG
+        checkBoxImages.Visible = true;
+#endif
+    }
+
     private void MainForm_Load(object sender, EventArgs e)
     {
         ///
@@ -315,15 +329,7 @@ public partial class MainForm : Form
 
         ComboBoxDropDownWidth();
         ToolStripProgressbarWidth();
-        textBoxPath.Top = buttonPathClear.Top + (buttonPathClear.Height - textBoxPath.Height) / 2;
-        checkBoxComicInfo.Left = buttonOpenSettings.Left - checkBoxComicInfo.Width - 5;
-        checkBoxComicInfo.Top = buttonOpenSettings.Top + (buttonOpenSettings.Height - checkBoxComicInfo.Height) / 2;
-        checkBoxImages.Left = checkBoxComicInfo.Left - checkBoxImages.Width - 5;
-        checkBoxImages.Top = checkBoxComicInfo.Top;
-
-#if DEBUG
-        checkBoxImages.Visible = true;
-#endif
+        CenterElements();
 
         CultureInfo currentUICulture = Thread.CurrentThread.CurrentUICulture;
 
