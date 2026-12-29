@@ -78,7 +78,7 @@ jobs:
         $outFull = Join-Path "${{ github.workspace }}" "out_full"
         New-Item -ItemType Directory -Force -Path (Join-Path $outFull "licenses") | Out-Null
 
-        Copy-Item "${{ github.workspace }}\README.md", "${{ github.workspace }}\LICENSE.md", "${{ github.workspace }}\CHANGELOG.md" $outFull
+        Copy-Item "${{ github.workspace }}\LICENSE.md" $outFull
         Copy-Item "${{ github.workspace }}\licenses\*" (Join-Path $outFull "licenses")
 
     - name: Stage Small Build
@@ -86,14 +86,14 @@ jobs:
         $outSmall = Join-Path "${{ github.workspace }}" "out_small"
         New-Item -ItemType Directory -Force -Path (Join-Path $outSmall "licenses") | Out-Null
 
-        Copy-Item "${{ github.workspace }}\README.md", "${{ github.workspace }}\LICENSE.md", "${{ github.workspace }}\CHANGELOG.md" $outSmall
+        Copy-Item "${{ github.workspace }}\LICENSE.md" $outSmall
         Copy-Item "${{ github.workspace }}\licenses\*" (Join-Path $outSmall "licenses")
 
     - name: Zip Full Build
-      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64_standalone.zip ${{ github.workspace }}\out_full\*
+      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_standalone.zip ${{ github.workspace }}\out_full\*
 
     - name: Zip Small Build
-      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64.zip ${{ github.workspace }}\out_small\*
+      run: 7z a -tzip -mx=5 ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}.zip ${{ github.workspace }}\out_small\*
 
     - name: Extract Latest Changelog
       run: |
@@ -133,8 +133,8 @@ jobs:
 
 
           ## Notes
-          - `*_win-x64.zip` requires [.NET Desktop Runtime 9.0](https://dotnet.microsoft.com/download/dotnet/9.0) as a one-time install. The program should guide you to the correct website, if it isn't installed yet.
-          - `*_win-x64_standalone.zip` does not require any additional installs
+          - The smaller package requires [.NET Desktop Runtime 9.0](https://dotnet.microsoft.com/download/dotnet/9.0) as a one-time install. The program should guide you to the correct website, if it isn't installed yet.
+          - The standalone package does not require any additional installs
         files: |
-          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64_standalone.zip
-          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_win-x64.zip
+          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}_standalone.zip
+          ${{ github.workspace }}\epub2cbz_${{ env.RELEASE_NAME }}.zip
