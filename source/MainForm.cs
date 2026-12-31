@@ -225,8 +225,10 @@ public partial class MainForm : Form
         buttonSwitchModes.BackgroundImage = _modeIcon;
         buttonOpenSettings.BackgroundImage = _settingsIcon;
 
+#if !NET10_0_OR_GREATER
         textBoxPath.BackColor = dark;
         statusStripMain.BackColor = dark;
+#endif
     }
 
     public MainForm()
