@@ -76,7 +76,6 @@ partial class MainForm
         buttonOpenSettings.Name = "buttonOpenSettings";
         buttonOpenSettings.Size = new Size(25, 25);
         buttonOpenSettings.TabIndex = 6;
-        toolTip.SetToolTip(buttonOpenSettings, "Settings");
         buttonOpenSettings.UseVisualStyleBackColor = true;
         buttonOpenSettings.Click += BtnOpenSettings_Click;
         // 

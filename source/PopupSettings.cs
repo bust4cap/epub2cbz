@@ -514,6 +514,7 @@ namespace epub2cbz
             checkBoxSettingsExperimentalRemoveFirstPage.Text = Resources.SettingsExperimentalRemoveFirstPage;
             checkBoxSettingsExperimentalMetadataTitle.Text = Resources.SettingsExperimentalMetadataTitle;
             checkBoxSettingsExperimentalChapterFolders.Text = Resources.SettingsExperimentalChapterFolders;
+            checkBoxSettingsExperimentalOffsetChapters.Text = Resources.SettingsExperimentalOffsetChapters;
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalSpreadInsertBlank, Resources.SettingsExperimentalSpreadInsertBlankTooltip);
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalSplitPageSpread, Resources.SettingsExperimentalSplitPageSpreadTooltip);
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalPageSpread, Resources.SettingsExperimentalPageSpreadTooltip);
@@ -521,6 +522,7 @@ namespace epub2cbz
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalRemoveDuplicateCovers, Resources.SettingsExperimentalRemoveDuplicateCoversTooltip);
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalAddBlankPage, Resources.SettingsExperimentalAddBlankPageTooltip);
             toolTipSettings.SetToolTip(checkBoxSettingsExperimentalRemoveFirstPage, Resources.SettingsExperimentalRemoveFirstPageTooltip);
+            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalOffsetChapters, Resources.SettingsExperimentalOffsetChaptersTooltip);
 
             checkBoxSettingsReplaceSeries.Text = Resources.ReplaceSeries;
             textBoxReplaceSeries.PlaceholderText = Resources.ReplaceSeriesPlaceholder;

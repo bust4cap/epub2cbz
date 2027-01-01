@@ -761,6 +761,24 @@ namespace epub2cbz.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Shift chapters by one page ähnelt.
+        /// </summary>
+        internal static string SettingsExperimentalOffsetChapters {
+            get {
+                return ResourceManager.GetString("SettingsExperimentalOffsetChapters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enable for VIZ manga released since early 2025. ähnelt.
+        /// </summary>
+        internal static string SettingsExperimentalOffsetChaptersTooltip {
+            get {
+                return ResourceManager.GetString("SettingsExperimentalOffsetChaptersTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Preserve page spread alignment ähnelt.
         /// </summary>
         internal static string SettingsExperimentalPageSpread {
@@ -806,7 +824,7 @@ namespace epub2cbz.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Remove first page after the Cover if it is blank ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Remove first page after the Cover if it is blank. ähnelt.
         /// </summary>
         internal static string SettingsExperimentalRemoveFirstPageTooltip {
             get {

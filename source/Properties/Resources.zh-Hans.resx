@@ -459,4 +459,10 @@
   <data name="OkButtonText" xml:space="preserve">
     <value>确定</value>
   </data>
+  <data name="SettingsExperimentalOffsetChapters" xml:space="preserve">
+    <value>将章节(.Chap)偏移一页</value>
+  </data>
+  <data name="SettingsExperimentalOffsetChaptersTooltip" xml:space="preserve">
+    <value>适用于 2025 年初以来发行的 VIZ Manga。</value>
+  </data>
 </root>

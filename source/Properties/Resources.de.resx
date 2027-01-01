@@ -331,7 +331,7 @@
     <value>Entferne erste Seite</value>
   </data>
   <data name="SettingsExperimentalRemoveFirstPageTooltip" xml:space="preserve">
-    <value>Entferne erste Seite nach dem Cover, falls sie leer ist</value>
+    <value>Entferne erste Seite nach dem Cover, falls sie leer ist.</value>
   </data>
   <data name="SettingsExperimentalSplitPageSpread" xml:space="preserve">
     <value>Teile breite Bilder</value>
@@ -458,5 +458,11 @@
   </data>
   <data name="OkButtonText" xml:space="preserve">
     <value>OK</value>
+  </data>
+  <data name="SettingsExperimentalOffsetChapters" xml:space="preserve">
+    <value>Kapitel um eine Seite verschieben</value>
+  </data>
+  <data name="SettingsExperimentalOffsetChaptersTooltip" xml:space="preserve">
+    <value>Aktiviere für VIZ-Manga, die seit Anfang 2025 erschienen sind.</value>
   </data>
 </root>

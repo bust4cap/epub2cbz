@@ -467,7 +467,6 @@
             checkBoxSettingsExperimentalSpreadInsertBlank.Size = new Size(133, 19);
             checkBoxSettingsExperimentalSpreadInsertBlank.TabIndex = 22;
             checkBoxSettingsExperimentalSpreadInsertBlank.Text = "Blank page behavior";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalSpreadInsertBlank, "When preserving Page Spread and a Blank Image would have to be inserted to do so, check if a Blank Image is following and if it is, delete that one instead of having 2 Blank Images back to back.");
             checkBoxSettingsExperimentalSpreadInsertBlank.UseVisualStyleBackColor = false;
             // 
             // checkBoxSettingsExperimentalCoverResolution
@@ -504,7 +503,6 @@
             checkBoxSettingsExperimentalSplitPageSpread.Size = new Size(118, 19);
             checkBoxSettingsExperimentalSplitPageSpread.TabIndex = 26;
             checkBoxSettingsExperimentalSplitPageSpread.Text = "Split wide images";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalSplitPageSpread, "Split Page Spreads that are one wide image into two single page images.");
             checkBoxSettingsExperimentalSplitPageSpread.UseVisualStyleBackColor = false;
             // 
             // textBoxReplaceSeries
@@ -527,7 +525,6 @@
             checkBoxSettingsExperimentalPageSpread.Size = new Size(194, 19);
             checkBoxSettingsExperimentalPageSpread.TabIndex = 21;
             checkBoxSettingsExperimentalPageSpread.Text = "Preserve page spread alignment";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalPageSpread, "Tries to preserve correct Page Spread alignment, so a right page will stay a right page and a left page will stay a left page. Assumes Epub has set this info correctly.");
             checkBoxSettingsExperimentalPageSpread.UseVisualStyleBackColor = false;
             checkBoxSettingsExperimentalPageSpread.CheckedChanged += CheckBoxSettingsPageSpread_CheckedChanged;
             // 
@@ -567,7 +564,6 @@
             checkBoxSettingsExperimentalRemoveDuplicateCovers.Size = new Size(158, 19);
             checkBoxSettingsExperimentalRemoveDuplicateCovers.TabIndex = 23;
             checkBoxSettingsExperimentalRemoveDuplicateCovers.Text = "Remove duplicate covers";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalRemoveDuplicateCovers, "Removes duplicate Cover if it is displayed as the first page again. (Can happen with books bought on Amazon)");
             checkBoxSettingsExperimentalRemoveDuplicateCovers.UseVisualStyleBackColor = false;
             checkBoxSettingsExperimentalRemoveDuplicateCovers.CheckedChanged += CheckBoxSettingsExperimentalRemoveDuplicateCovers_CheckedChanged;
             // 
@@ -581,7 +577,6 @@
             checkBoxSettingsExperimentalEveryPageIsChapter.Size = new Size(185, 19);
             checkBoxSettingsExperimentalEveryPageIsChapter.TabIndex = 25;
             checkBoxSettingsExperimentalEveryPageIsChapter.Text = "Fix every page being a chapter";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalEveryPageIsChapter, "Some books can have every page as a separate chapter. This removes all of them for a cleaner look. (Can happen with books bought on Amazon)");
             checkBoxSettingsExperimentalEveryPageIsChapter.UseVisualStyleBackColor = false;
             // 
             // checkBoxSettingsExperimentalMetadataTitle
@@ -654,8 +649,7 @@
             checkBoxSettingsExperimentalOffsetChapters.Name = "checkBoxSettingsExperimentalOffsetChapters";
             checkBoxSettingsExperimentalOffsetChapters.Size = new Size(100, 19);
             checkBoxSettingsExperimentalOffsetChapters.TabIndex = 36;
-            checkBoxSettingsExperimentalOffsetChapters.Text = "Shift Chapters";
-            toolTipSettings.SetToolTip(checkBoxSettingsExperimentalOffsetChapters, "Affected titles may include:\r\n- Dr. Mashirito's Ultimate Manga Techniques\r\n- Fist of the North Star v17 - v18\r\n- Kingdom v01 - v05\r\n- Moan: Junji Ito Story Collection\r\n- Real v16");
+            checkBoxSettingsExperimentalOffsetChapters.Text = "Shift chapters by one page";
             checkBoxSettingsExperimentalOffsetChapters.UseVisualStyleBackColor = false;
             // 
             // checkBoxSettingsExperimentalCheckDRMProtection
@@ -681,7 +675,6 @@
             dropDownCompressionLevel.Name = "dropDownCompressionLevel";
             dropDownCompressionLevel.Size = new Size(211, 23);
             dropDownCompressionLevel.TabIndex = 81;
-            toolTipSettings.SetToolTip(dropDownCompressionLevel, "'No Compression' is fastest and recommended, as the images are already in a compressed format.");
             // 
             // groupBoxCompressionLevel
             // 

@@ -459,4 +459,10 @@
   <data name="OkButtonText" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="SettingsExperimentalOffsetChapters" xml:space="preserve">
+    <value>チャプターを1ページずらす</value>
+  </data>
+  <data name="SettingsExperimentalOffsetChaptersTooltip" xml:space="preserve">
+    <value>2025年初頭以降に発売されたVIZのマンガに使用してください。</value>
+  </data>
 </root>
